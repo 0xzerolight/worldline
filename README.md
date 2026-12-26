@@ -4,6 +4,7 @@
 <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 <a href="https://kde.org/plasma-desktop/"><img src="https://img.shields.io/badge/KDE_Plasma-6-1d99f3?logo=kde&logoColor=white" alt="KDE Plasma 6"></a>
 <a href="https://store.kde.org/p/2381415/"><img src="https://img.shields.io/badge/KDE_Store-Worldline-1d99f3?logo=kde&logoColor=white" alt="KDE Store"></a>
+<a href="https://github.com/0xzerolight/worldline/releases/latest"><img src="https://img.shields.io/github/downloads/0xzerolight/worldline/total.svg" alt="GitHub downloads"></a>
 </p>
 
 <p align="center">
