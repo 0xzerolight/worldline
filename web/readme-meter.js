@@ -22,7 +22,7 @@ const CELL_W = TUBE_W + 2 * M, CELL_H = TUBE_H + 2 * M;
 const ROW = 10 * CELL_W;
 // GitHub lays its pan and zoom buttons over the right edge: leave them a margin, and
 // on narrow screens, where the buttons are relatively wider, move over, then shrink.
-const SIDE = 140, NARROW = 0.85;
+const SIDE = 155, NARROW = 0.85;
 
 // Milliseconds for one run through the digits: no common rhythm between the tubes,
 // and short enough that a normal click takes every one of them round at least once.
