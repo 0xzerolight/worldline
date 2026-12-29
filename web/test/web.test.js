@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { Digits, Worldline, Palette } from "../widget.js";
 import { EPOCH, today, dayIndex, clock } from "../today.js";
 import { readmeSVG, SCRAMBLE_MS, LOCK_STEP_MS } from "../readme-svg.js";
 import { meterSVG } from "../svg.js";
+import { tubesSVG, meterBlock, withMeter } from "../readme-meter.js";
 
 const DAY = 86400000;
 
@@ -49,11 +51,27 @@ test("the README meter locks onto the value, left to right", () => {
 });
 
 test("every reference in the markup resolves", () => {
-    for (const svg of [meterSVG("12.34.56"), readmeSVG(Worldline.EGG)]) {
+    for (const svg of [meterSVG("12.34.56"), readmeSVG(Worldline.EGG), tubesSVG()]) {
         const ids = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
         const refs = [...svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)].map(m => m[1]);
         assert.ok(refs.length > 50);
         for (const r of refs)
             assert.ok(ids.has(r), `#${r} is missing`);
     }
+});
+
+test("the README carries the current meter (run `make readme` if not)", () => {
+    const read = f => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
+    assert.equal(withMeter(read("README.md")), read("README.md"));
+    assert.equal(tubesSVG(), read("assets/tubes.svg"));
+});
+
+test("GitHub's Mermaid accepts the README meter's settings", () => {
+    const block = meterBlock();
+    // Mermaid turns ' into " before parsing, and drops settings holding < > or url(data:.
+    assert.doesNotMatch(block, /['<>]|url\(data:/);
+    const css = JSON.parse(block.match(/%%\{init: (.*)\}%%/)[1]).themeCSS;
+    assert.equal(css.split("{").length, css.split("}").length);
+    // What is left when Mermaid ignores the CSS.
+    assert.equal([...block.matchAll(/^ {2}t\d\["(.)"\]$/gm)].map(m => m[1]).join(""), Worldline.EGG);
 });

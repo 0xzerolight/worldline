@@ -3,7 +3,7 @@ ID := io.github.0xzerolight.worldline
 QML := $(wildcard package/contents/ui/*.qml package/contents/config/*.qml dev/*.qml tests/*.qml)
 SHOTS ?=
 
-.PHONY: check json lint test site webtest svgcheck serve install uninstall package preview screenshot
+.PHONY: check json lint test site webtest svgcheck serve install uninstall package preview screenshot readme
 
 check: json lint test site webtest svgcheck
 
@@ -45,3 +45,6 @@ preview:
 
 screenshot:
 	$(QTBIN)/qml dev/shot.qml -- assets/screenshot.png
+
+readme: site
+	node web/readme.mjs
