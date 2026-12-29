@@ -31,10 +31,6 @@ flowchart TB
 ```
 <!-- /meter -->
 
-<p align="center">
-Press the tubes to shift. The <a href="https://0xzerolight.github.io/worldline/">full meter</a> is on the web.
-</p>
-
 ## Installation
 
 In **Add Widgets**, pick **Get New Widgets… -> Download New Plasma Widgets…** and search for **Worldline**.
